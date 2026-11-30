@@ -1,1 +1,18 @@
-services:\n  - type: web\n    name: rage-code\n    runtime: static\n    buildCommand: ""\n    staticPublishPath: .\n
+services:
+  - type: web
+    name: rage-code
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    disk:
+      name: rage-code-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/ragecode.db
