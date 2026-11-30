@@ -1,0 +1,1 @@
+services:\n  - type: web\n    name: rage-code\n    runtime: static\n    buildCommand: ""\n    staticPublishPath: .\n
