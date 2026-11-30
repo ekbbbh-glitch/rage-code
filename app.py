@@ -55,7 +55,6 @@ def list_projects():
  return jsonify(projects=[{'name':r['name'],**json.loads(r['payload']),'updated':r['updated']} for r in rows])
 @app.post('/api/ai')
 def ai():
- if not who():return jsonify(error='RAGE AI için önce giriş yap.'),401
  key=os.environ.get('OPENAI_API_KEY')
  if not key:return jsonify(error='RAGE AI etkinleştirmek için Render ortam değişkenlerine OPENAI_API_KEY ekle.'),503
  d=request.get_json(silent=True) or {};prompt=str(d.get('prompt',''))[:5000];code=str(d.get('code',''))[:12000];filename=str(d.get('filename',''))
