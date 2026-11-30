@@ -4,7 +4,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 app=Flask(__name__,static_folder='.',static_url_path='')
 app.secret_key=os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 app.wsgi_app=ProxyFix(app.wsgi_app,x_for=1,x_proto=1)
-DB=os.environ.get('DATABASE_PATH','/var/data/ragecode.db')
+DB=os.environ.get('DATABASE_PATH','/tmp/ragecode.db')
 os.makedirs(os.path.dirname(DB) or '.',exist_ok=True)
 def db():
  c=sqlite3.connect(DB);c.row_factory=sqlite3.Row;return c
